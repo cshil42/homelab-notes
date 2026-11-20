@@ -20,3 +20,20 @@ Messer OSI model video:
 - L3: packet
 - L2: frame
 - L1: bits
+
+## Lab: tcpdump capture on virbr0 (2026-11-20)
+
+| Protocol | Port | TCP/UDP | OSI layer | What I saw in tcpdump |
+|----------|------|---------|-----------|-----------------------|
+| ICMP     |none  |neither  |three      |I saw a echo request/reply over IP, no flags or ports, just a communication between two devices.                       |
+| DNS      |53    |UDP      |seven       |I saw the source ask the destination what the ipv4 address of it was and get back a response with the answer and an ID to match the two|
+| HTTP     |80    |TCP      |seven       |I saw a handshake between the client and web server|
+| HTTPS    |443   |TCP      |seven(TLS at 6)|I saw a handshake between client and web server and then a second handshake over that connection that negotiated encryption|
+| SSH      |22    |TCP      |seven      |I saw a continuous connection between two devices that continued after the initial handshake|
+
+TCP handshake flags:
+- [S] SYN
+- [S.] SYN-ACK
+- [.] ACK
+- [P.] actual request
+- [F.] close connection
